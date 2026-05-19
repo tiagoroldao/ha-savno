@@ -54,7 +54,6 @@ class SavnoCoordinator(DataUpdateCoordinator[SavnoAPIData]):
 
     def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
         """Initialize coordinator."""
-        # set variables from options.  You need a default here incase options have not been set
         self.poll_interval = config_entry.options.get(
             CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
         )
@@ -67,10 +66,7 @@ class SavnoCoordinator(DataUpdateCoordinator[SavnoAPIData]):
             hass,
             _LOGGER,
             name=f"{HOMEASSISTANT_DOMAIN} ({config_entry.unique_id})",
-            # Method to call on every update interval.
             update_method=self.async_update_data,
-            # Polling interval. Will only be polled if there are subscribers.
-            # Using config option here but you can just use a value.
             update_interval=timedelta(seconds=self.poll_interval),
         )
 

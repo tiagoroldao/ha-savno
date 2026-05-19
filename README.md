@@ -23,12 +23,8 @@ _or_
 9. **Restart Home Assistant**
 
 ### Option B: Manual Installation
-1. Download the latest release from [GitHub Releases](https://github.com/ArikShemesh/ha-simple-timer/releases)
-2. Extract the `custom_components/simple_timer` folder to your Home Assistant `custom_components` directory
+1. Download the latest release from [GitHub Releases](https://github.com/tiagoroldao/ha-savno/releases)
+2. Extract the `custom_components/savno` folder to your Home Assistant `custom_components` directory
 3. **Restart Home Assistant**
-1. Download the latest release from [GitHub Releases](https://github.com/ArikShemesh/ha-simple-timer/releases)
-2. Extract the `custom_components/simple_timer` folder to your Home Assistant `custom_components` directory
-3. **Restart Home Assistant**
-4. **Note:** You do **NOT** need to add the dashboard resource manually. It is automatically registered when the integration starts.
 
-**That's it!** The timer card is automatically installed and ready to use.
+**That's it!**

@@ -39,6 +39,8 @@ async def async_setup_entry(
 class TrashCollectionSensor(CoordinatorEntity[SavnoCoordinator], SensorEntity):
     """Implementation of a sensor."""
 
+    _attr_should_poll = True
+
     def __init__(
         self, coordinator: SavnoCoordinator, trash_data: TrashCollection
     ) -> None:

@@ -4,5 +4,6 @@ DOMAIN = "savno"
 
 SAVNO_HOST = "https://appadmin.savnoservizi.it"
 
-DEFAULT_SCAN_INTERVAL = 8640
+# SAVNO values are daily, so polling every 8 hourse is more than enough
+DEFAULT_SCAN_INTERVAL = 28800
 MIN_SCAN_INTERVAL = 360
