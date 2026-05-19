@@ -16,23 +16,20 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
+    _hass: HomeAssistant,
     config_entry: SavnoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the Sensors."""
-    # This gets the data update coordinator from the config entry runtime data as specified in your __init__.py
+    # This gets the data update coordinator from the config entry runtime
+    # data as specified in your __init__.py
     coordinator: SavnoCoordinator = config_entry.runtime_data.coordinator
 
-    # Enumerate all the sensors in your data value from your DataUpdateCoordinator and add an instance of your sensor class
-    # to a list for each one.
-    # This maybe different in your specific case, depending on how your data is structured
     sensors = [
         TrashCollectionSensor(coordinator, trash_collection)
         for trash_collection in coordinator.data.trash_collections
     ]
 
-    # Create the sensors.
     async_add_entities(sensors)
 
 
@@ -70,7 +67,10 @@ class TrashCollectionSensor(CoordinatorEntity[SavnoCoordinator], SensorEntity):
     @property
     def name(self) -> str:
         """Return the name of the sensor."""
-        return f"Trash Collection {self.trash_type} ({self.istat_code} - {self.zone or 'default'})"
+        return (
+            f"Trash Collection {self.trash_type} "
+            f"({self.istat_code} - {self.zone or 'default'})"
+        )
 
     @property
     def native_value(self) -> date | None:
@@ -88,8 +88,6 @@ class TrashCollectionSensor(CoordinatorEntity[SavnoCoordinator], SensorEntity):
     @property
     def unique_id(self) -> str:
         """Return unique id."""
-        # All entities must have a unique id.  Think carefully what you want this to be as
-        # changing it later will cause HA to create new entities.
         return f"{DOMAIN}-{self.istat_code}-{self.zone or 'default'}-{self.trash_type}"
 
     @property

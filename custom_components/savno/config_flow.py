@@ -22,9 +22,10 @@ class SavnoMainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
     MINOR_VERSION = 1
 
-    data: dict = {}
-
-    districtData: list[TrashCollectionDistrictInfo] = []
+    def __init__(self) -> None:
+        """Initialize the config flow state."""
+        self.data: dict = {}
+        self.district_data: list[TrashCollectionDistrictInfo] = []
 
     async def async_step_user(
         self, _user_input: dict | None = None
@@ -43,7 +44,7 @@ class SavnoMainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         api = SavnoAPI(host=SAVNO_HOST, session=async_create_clientsession(self.hass))
 
-        self.districtData = await api.get_district_and_zone_data()
+        self.district_data = await api.get_district_and_zone_data()
 
         return self.async_show_form(
             step_id="istat",
@@ -57,7 +58,7 @@ class SavnoMainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                         "value": district.istat_code,
                                         "label": district.name,
                                     }
-                                    for district in self.districtData
+                                    for district in self.district_data
                                 ]
                             }
                         }
@@ -72,7 +73,7 @@ class SavnoMainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """User initiated config."""
         district = next(
             filter(
-                lambda d: d.istat_code == self.data["istat_code"], self.districtData
+                lambda d: d.istat_code == self.data["istat_code"], self.district_data
             ),
             None,
         )

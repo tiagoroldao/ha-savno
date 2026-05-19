@@ -109,9 +109,7 @@ class SavnoCoordinator(DataUpdateCoordinator[SavnoAPIData]):
         self, trash_type: TrashType
     ) -> TrashCollection | None:
         """Return trash collection for the entity by type."""
-        # Called by the binary sensors and sensors to get their updated data from self.data
         try:
-            # return self.data.trash_collections
             return next(
                 trash_collection
                 for trash_collection in self.data.trash_collections
