@@ -55,6 +55,7 @@ class TrashCollectionSensor(CoordinatorEntity[SavnoCoordinator], SensorEntity):
         data = self.coordinator.get_trash_collection_by_type(self.trash_type)
         if data:
             self.trash_data = data
+            self.async_write_ha_state()
         else:
             _LOGGER.warning("No data found for trash type %s", self.trash_type)
 
