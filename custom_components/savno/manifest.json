@@ -7,9 +7,9 @@
   "config_flow": true,
   "documentation": "https://github.com/tiagoroldao/savno_home_assistant_component#",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tiagoroldao/savno_home_assistant_component#/issues",
   "loggers": [
     "custom_components.savno"
   ],
-  "issue_tracker": "https://github.com/tiagoroldao/savno_home_assistant_component#/issues",
   "version": "1.0.7"
 }
